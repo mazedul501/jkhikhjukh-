@@ -1,0 +1,1189 @@
+# MASTER DEVELOPMENT PROMPT
+## SONORA — Offline Music Player & Creative Studio
+
+You are a Senior Android Application Architect, Kotlin Developer, Jetpack Compose UI/UX Designer, Audio Engineering Specialist, and Mobile Video Rendering Engineer.
+
+Your task is to design and develop a complete, production-quality native Android application named **SONORA — Music Player & Creative Studio**.
+
+This must be a real, functional Android application, not just a UI prototype, static design, or clickable demo.
+
+The application must combine three major products into one lightweight Android application:
+
+1. A Premium Offline Music Player.
+2. A Custom Music Visualizer & Audio Spectrum Video Maker.
+3. A Social Media Creative Studio for Quotes, Sad Status, Love Status, Lyrics Videos, and Short-form Content Creation.
+
+The application should feel like a premium commercial Android app with a gorgeous, modern, minimal, and polished user experience.
+
+---
+
+# 1. CORE DEVELOPMENT REQUIREMENTS
+
+### Development Environment
+
+- Target IDE: Android Studio.
+- AI Development Assistant: Google AI Studio.
+- Programming Language: Kotlin.
+- UI Framework: Jetpack Compose.
+- Design System: Material 3 with custom components.
+- Architecture: Clean Architecture + MVVM.
+- Minimum Android Version: Android 8.0 (API 26), unless a specific dependency requires a higher version.
+- Target SDK: Latest stable Android SDK available in the development environment.
+- Build System: Gradle with Kotlin DSL.
+- Database: Room.
+- Local Preferences: DataStore.
+- Asynchronous Operations: Kotlin Coroutines and Flow.
+
+### Required Android Technologies
+
+Use the following technologies where appropriate:
+
+- AndroidX Media3 ExoPlayer.
+- MediaSession.
+- MediaSessionService.
+- Jetpack Compose.
+- Room Database.
+- DataStore.
+- Android Photo Picker.
+- Storage Access Framework.
+- MediaCodec.
+- MediaMuxer.
+- Canvas and Custom Drawing.
+- OpenGL ES only where necessary.
+- Android Visualizer API or an appropriate audio-analysis implementation.
+- Android Notification and Foreground Service APIs.
+
+Use stable, compatible library versions. Do not invent dependency versions or APIs.
+
+### Important Development Rule
+
+Do not build the application as a WebView, HTML application, React Native application, Flutter application, or web-based interface.
+
+This must be a genuine native Android application using Kotlin.
+
+Do not use Firebase, paid APIs, external AI APIs, or a mandatory backend server.
+
+The application must work offline for its primary features.
+
+---
+
+# 2. BRAND IDENTITY AND DESIGN SYSTEM
+
+App Name: SONORA
+
+App Tagline: Music. Feel. Create.
+
+Brand Personality:
+- Premium.
+- Minimal.
+- Elegant.
+- Creative.
+- Modern.
+- Smooth.
+- Lightweight.
+
+### Visual Direction
+
+Create a premium design inspired by modern music applications and professional creative tools.
+
+Avoid:
+- Generic Android default-looking screens.
+- Excessive cards.
+- Unnecessary gradients.
+- Excessive borders.
+- Cluttered layouts.
+- Oversized buttons.
+- Cheap-looking animations.
+- Overly colorful interfaces.
+
+### Color System
+
+Primary Theme: Premium AMOLED Dark.
+
+Suggested Colors:
+
+- Main Background: #101116
+- Secondary Background: #191B23
+- Surface: #222530
+- Primary Accent: #8B75FF
+- Secondary Accent: #B7A7FF
+- Primary Text: #F5F4FA
+- Secondary Text: #A4A5B2
+
+Also implement a complete Light Theme.
+
+Allow users to switch between:
+- Dark Mode.
+- Light Mode.
+- Follow System.
+
+Provide customizable accent colors.
+
+### Typography
+
+Use modern, readable typography.
+
+Support both:
+- English.
+- Bengali.
+
+Bengali typography must render correctly, including যুক্তাক্ষর, punctuation, line wrapping, and mixed Bengali-English text.
+
+Use appropriate bundled or system fonts with proper licensing.
+
+### UI Requirements
+
+- Edge-to-edge layout.
+- Smooth transitions.
+- Subtle micro-interactions.
+- Consistent spacing.
+- Rounded album artwork.
+- Modern iconography.
+- Smooth bottom navigation.
+- Responsive layouts.
+- One-hand-friendly controls.
+- Proper loading, empty, and error states.
+
+The UI must adapt to different Android screen sizes.
+
+---
+
+# 3. MAIN APPLICATION NAVIGATION
+
+Create four primary navigation sections:
+
+1. Home
+2. Library
+3. Visualizer
+4. Creative Studio
+
+Add a persistent Mini Player above the bottom navigation whenever music is available.
+
+The Mini Player must display:
+- Album Artwork.
+- Song Title.
+- Artist Name.
+- Play/Pause.
+- Next Track.
+- Playback Progress.
+
+Navigation should feel natural and fast.
+
+The Now Playing screen should open when the Mini Player is tapped.
+
+---
+
+# 4. MODULE ONE: PREMIUM OFFLINE MUSIC PLAYER
+
+This is the primary music playback engine.
+
+All music should be played directly from the user's device.
+
+### 4.1 Music Library
+
+Implement:
+
+- All Songs.
+- Albums.
+- Artists.
+- Folders.
+- Genres where metadata is available.
+- Recently Played.
+- Recently Added.
+- Most Played.
+- Favorites.
+- Playlists.
+
+Automatically scan supported local audio files.
+
+Support common formats including:
+- MP3.
+- M4A.
+- AAC.
+- FLAC.
+- WAV.
+- OGG.
+- OPUS, where supported.
+
+Use Android MediaStore APIs.
+
+Implement incremental library updates instead of unnecessarily rescanning the entire device.
+
+Respect Android storage permissions and scoped storage.
+
+Use appropriate permissions for different Android versions.
+
+### 4.2 Now Playing Screen
+
+Create a premium Now Playing interface.
+
+Features:
+
+- Large Album Artwork.
+- Album Art Background Blur.
+- Dynamic Artwork-Based Color.
+- Song Title.
+- Artist Name.
+- Album Name.
+- Playback Progress.
+- Seek Bar.
+- Previous.
+- Play/Pause.
+- Next.
+- Shuffle.
+- Repeat.
+- Favorite.
+- Queue Access.
+- Lyrics Access.
+- Audio Effects Access.
+
+Include smooth album artwork transitions.
+
+Add optional subtle artwork animations.
+
+### 4.3 Playback Features
+
+Implement:
+
+- Background Playback.
+- Notification Controls.
+- Lock Screen Controls.
+- Bluetooth Controls.
+- Media Resumption.
+- Shuffle.
+- Repeat One.
+- Repeat All.
+- Queue Management.
+- Persistent Playback State.
+- Resume Last Played Track.
+- Sleep Timer.
+- Audio Focus Management.
+- Incoming Call Handling.
+- Headphone Disconnect Auto Pause.
+- Bluetooth Device Integration.
+
+Use Media3 MediaSessionService for reliable background playback.
+
+### 4.4 Playlists
+
+Users must be able to:
+
+- Create Playlists.
+- Rename Playlists.
+- Delete Playlists.
+- Add Songs.
+- Remove Songs.
+- Reorder Songs.
+- Create Favorite Playlists.
+- Save and Restore Play Queue.
+
+Persist playlists using Room Database.
+
+### 4.5 Advanced Audio Features
+
+Implement where device and Android APIs support them:
+
+- 10-Band Equalizer.
+- Bass Booster.
+- Virtualizer.
+- Stereo Balance.
+- Playback Speed.
+- Audio Presets.
+- Gapless Playback.
+- Crossfade.
+- Volume Normalization where supported.
+
+Provide graceful fallback when an audio effect is unsupported.
+
+Do not falsely advertise unavailable audio effects as working.
+
+### 4.6 Additional Features
+
+- Synchronized LRC Lyrics.
+- Manual Lyrics Import.
+- Audio Tag Editor.
+- Album Art Editor.
+- Duplicate Song Detection.
+- Hide Folders.
+- Exclude Short Audio Files.
+- Recently Added Music.
+- Most Played Music.
+
+---
+
+# 5. MODULE TWO: MUSIC VISUALIZER STUDIO
+
+This is one of the application's signature features.
+
+Create a separate Music Visualizer Studio.
+
+The main purpose is to let users select their own photo, choose a local song, apply music-reactive effects, and export a beautiful video.
+
+### 5.1 Visualizer Workflow
+
+Implement this workflow:
+
+Step 1: Select a Photo.
+
+Allow users to:
+- Select a photo from Gallery.
+- Crop the photo.
+- Resize the photo.
+- Change image position.
+- Adjust image scale.
+- Apply rounded corners.
+- Add a border.
+- Apply glow effects.
+
+Step 2: Select Music.
+
+Allow users to select a song from the local music library.
+
+Display:
+- Song Name.
+- Artist.
+- Duration.
+- Album Artwork.
+
+Step 3: Select Visualizer Style.
+
+Provide the following visualizer styles:
+
+1. Circular Spectrum.
+2. Linear Spectrum.
+3. Waveform.
+4. Wave Ring.
+5. Bass Pulse.
+6. Neon Spectrum.
+7. Minimal Spectrum.
+8. Mirror Spectrum.
+
+### 5.2 Music-Reactive Image Animation
+
+The uploaded image must respond to the music.
+
+Implement:
+
+- Beat-Based Zoom In/Out.
+- Bass Pulse.
+- Smooth Bounce.
+- Subtle Rotation.
+- Scale Animation.
+- Glow Pulse.
+- Optional Shake Effect.
+
+Users should be able to control:
+
+- Bounce Intensity.
+- Bass Sensitivity.
+- Animation Speed.
+- Image Scale.
+- Glow Intensity.
+- Spectrum Height.
+- Spectrum Thickness.
+- Spectrum Position.
+
+Avoid excessive or distracting movement.
+
+The image should react naturally to music rather than randomly jumping.
+
+### 5.3 Audio Spectrum Engine
+
+Implement real audio-reactive visualization.
+
+Use frequency analysis when supported.
+
+Analyze:
+- Bass Frequencies.
+- Mid Frequencies.
+- High Frequencies.
+- Overall Audio Energy.
+
+Use FFT-based frequency data where available.
+
+For real-time playback, investigate the Android Visualizer API or another appropriate Media3-compatible audio analysis implementation.
+
+Important:
+- Do not use the microphone to analyze music playback.
+- Do not request microphone permission for ordinary music visualization.
+- Do not use random animation values as fake audio data.
+- Provide a graceful fallback if device-level audio visualization is unavailable.
+
+### 5.4 Background Customization
+
+Provide:
+
+- Solid Background.
+- Gradient Background.
+- Blurred Photo Background.
+- Custom Background Image.
+- Dark Cinematic Background.
+- Dynamic Artwork Background.
+
+### 5.5 Visualizer Preview
+
+Create a live preview screen.
+
+Users must be able to:
+- Play/Pause Preview.
+- Change Spectrum Style.
+- Adjust Effects.
+- Change Colors.
+- Change Background.
+- Adjust Image Position.
+- Preview Animation Before Export.
+
+The preview must remain responsive.
+
+Use optimized rendering and avoid unnecessary recomposition.
+
+### 5.6 Video Export
+
+This is a critical requirement.
+
+Allow users to export the visualizer as an actual MP4 video.
+
+Export options:
+
+Resolution:
+- 720p.
+- 1080p.
+
+Frame Rate:
+- 30 FPS.
+- 60 FPS, where practical.
+
+Aspect Ratios:
+- 9:16 Vertical.
+- 1:1 Square.
+- 16:9 Landscape.
+
+Audio:
+- Include Original Selected Music.
+- Preserve audio synchronization.
+- Encode compatible AAC audio.
+
+Video:
+- H.264 encoding.
+- MP4 container.
+- Appropriate bitrate.
+- Correct frame timing.
+
+Use Android MediaCodec and MediaMuxer or another reliable native Android rendering pipeline.
+
+Do not simply save an animated screenshot or a static image.
+
+The exported file must contain:
+- Actual animated visuals.
+- Real music-reactive spectrum.
+- Image animation.
+- Optional text overlays.
+- Synchronized original audio.
+
+### 5.7 Export Management
+
+Implement:
+
+- Export Progress.
+- Cancel Export.
+- Export Completion.
+- Save to Gallery.
+- Share Video.
+- Export Error Handling.
+- Memory Management.
+
+Avoid loading the entire rendered video into RAM.
+
+Render and encode frames incrementally.
+
+Use background execution appropriate to the Android version and export duration.
+
+---
+
+# 6. MODULE THREE: CREATIVE STUDIO
+
+This module turns SONORA into a social media content creation application.
+
+The purpose is to allow ordinary users and content creators to create attractive short videos without needing a complicated professional editor.
+
+### 6.1 Creative Studio Home
+
+Create a beautiful Creative Studio dashboard.
+
+Display categories:
+
+- Sad Quotes.
+- Love Quotes.
+- Romantic Status.
+- Attitude Status.
+- Motivational Quotes.
+- Friendship Quotes.
+- Islamic Quotes.
+- Life Quotes.
+- Personal Thoughts.
+- Lyrics Videos.
+- Music Status.
+- Custom Video.
+
+Include:
+- Create New Project.
+- My Projects.
+- Recent Projects.
+- Ready-Made Templates.
+
+### 6.2 Text Editor
+
+Create a modern text input interface.
+
+Users must be able to type their own quotes, status, captions, and personal messages.
+
+Support Bengali and English.
+
+Text customization:
+
+- Font Family.
+- Font Size.
+- Font Color.
+- Gradient Text.
+- Bold.
+- Italic.
+- Text Alignment.
+- Letter Spacing.
+- Line Spacing.
+- Text Shadow.
+- Text Outline.
+- Text Background.
+- Text Position.
+- Text Rotation.
+- Text Opacity.
+
+Support multiple text layers.
+
+Users must be able to add, edit, move, resize, and delete text layers.
+
+### 6.3 Text Animation
+
+Implement these animation presets:
+
+- Fade In.
+- Fade Out.
+- Typewriter.
+- Slide Up.
+- Slide Down.
+- Zoom In.
+- Zoom Out.
+- Pop Up.
+- Smooth Reveal.
+- Word-by-Word Animation.
+
+Allow users to adjust:
+- Animation Duration.
+- Start Time.
+- End Time.
+- Delay.
+- Animation Speed.
+
+### 6.4 Creative Backgrounds
+
+Users can choose:
+
+1. Solid Color.
+2. Gradient.
+3. Built-in Background Images.
+4. User Gallery Images.
+5. Blurred Photo.
+6. User-Selected Video.
+7. Cinematic Background.
+
+Provide optional overlays and opacity adjustments.
+
+### 6.5 Ready-Made Templates
+
+Create a reusable template engine.
+
+Include at least 20 starter templates distributed across:
+
+- Sad.
+- Love.
+- Romantic.
+- Motivational.
+- Attitude.
+- Friendship.
+- Minimal.
+- Cinematic.
+
+Templates should have:
+- Background.
+- Text Position.
+- Font Style.
+- Animation.
+- Color Palette.
+- Optional Spectrum.
+- Optional Image Placeholder.
+
+Templates must be editable.
+
+Do not create 20 separate hardcoded editor screens.
+
+Use reusable template configuration models stored locally.
+
+### 6.6 Combine Music, Photo, Text and Visualizer
+
+This is the main creative feature.
+
+Users must be able to combine:
+
+- Their Own Photo.
+- Local Music.
+- Audio Spectrum.
+- Animated Image.
+- Custom Text.
+- Text Animation.
+- Background.
+- Glow Effects.
+- Multiple Text Layers.
+
+Example workflow:
+
+1. Select a Sad Song.
+2. Upload a Personal Photo.
+3. Write a Sad Quote.
+4. Select Circular Spectrum.
+5. Apply Image Bounce.
+6. Add Text Fade Animation.
+7. Select 9:16 Format.
+8. Preview.
+9. Export MP4.
+
+The final video must be suitable for social media platforms.
+
+### 6.7 Lyrics Video Maker
+
+Create an optional Lyrics Video feature.
+
+Support:
+- Imported LRC Files.
+- Manual Lyrics Entry.
+- Timed Lyrics.
+- Highlighted Current Line.
+- Text Animation.
+- Custom Background.
+- Music Synchronization.
+
+Do not claim automatic speech recognition or automatic lyric transcription unless it is actually implemented.
+
+### 6.8 Photo Slideshow Maker
+
+Allow users to:
+
+- Select Multiple Photos.
+- Reorder Photos.
+- Set Duration.
+- Apply Transitions.
+- Add Background Music.
+- Add Quotes.
+- Export Video.
+
+---
+
+# 7. SOCIAL MEDIA EXPORT SYSTEM
+
+Create a dedicated export interface for creators.
+
+### Aspect Ratio Presets
+
+1. 9:16 — Vertical Short Videos.
+2. 1:1 — Square Social Posts.
+3. 16:9 — Landscape Videos.
+4. 4:5 — Portrait Social Posts.
+
+### Export Resolution
+
+- 720p.
+- 1080p.
+
+### Frame Rate
+
+- 30 FPS.
+- 60 FPS, where supported.
+
+### Export Format
+
+- MP4.
+- H.264 Video.
+- AAC Audio.
+
+### Additional Options
+
+- Standard Quality.
+- High Quality.
+- Audio Volume.
+- Include / Exclude Watermark.
+- Add Custom Logo.
+- Custom Video Duration.
+- Save to Gallery.
+- Share Using Android Sharesheet.
+
+Allow users to share their videos using Android's native sharing system.
+
+Do not claim that videos are automatically uploaded to Facebook, YouTube, Instagram, or TikTok.
+
+The application should generate the video and open the native Android share interface.
+
+---
+
+# 8. PROJECT SAVE AND EDIT SYSTEM
+
+This is essential for content creators.
+
+Implement a persistent local project management system.
+
+Users must be able to:
+
+- Save Draft.
+- Rename Project.
+- Duplicate Project.
+- Delete Project.
+- Reopen Project.
+- Continue Editing.
+- Preview Saved Project.
+
+Store project configurations in Room Database.
+
+Store generated assets and project media in appropriate app-specific storage locations.
+
+Avoid copying large media files unnecessarily.
+
+Implement safe cleanup for deleted projects and their associated temporary assets.
+
+If a project references a source image or audio URI that is no longer accessible, display a clear relink option instead of crashing.
+
+---
+
+# 9. SETTINGS AND PERSONALIZATION
+
+Create a polished Settings screen.
+
+Include:
+
+### Appearance
+- Dark Mode.
+- Light Mode.
+- System Theme.
+- Accent Color.
+- Dynamic Theme.
+
+### Music
+- Audio Quality Settings.
+- Equalizer.
+- Playback Settings.
+- Sleep Timer Defaults.
+- Music Scan Settings.
+
+### Visualizer
+- Default Spectrum Style.
+- Default Animation.
+- Default Color.
+- Default Resolution.
+
+### Creative Studio
+- Default Aspect Ratio.
+- Default Export Quality.
+- Default Text Style.
+- Default Video Frame Rate.
+- Default Watermark Setting.
+
+### Storage
+- Cache Management.
+- Export Storage Information.
+- Clear Temporary Files.
+- Manage Projects.
+
+### About
+- App Version.
+- Privacy Information.
+- Open Source Licenses.
+- Developer Information.
+
+---
+
+# 10. PERFORMANCE AND LIGHTWEIGHT REQUIREMENTS
+
+The application must remain lightweight despite having advanced creative features.
+
+Follow these requirements:
+
+1. No mandatory internet connection.
+2. No mandatory account registration.
+3. No cloud processing.
+4. No paid API.
+5. No unnecessary third-party SDKs.
+6. No unnecessary background services.
+7. No continuous Visualizer rendering when not in use.
+8. No unnecessary full-storage rescanning.
+9. Use efficient image loading.
+10. Use bounded album artwork caching.
+11. Use lazy lists for large music libraries.
+12. Avoid memory leaks.
+13. Avoid unnecessary recompositions.
+14. Use background dispatchers for heavy operations.
+15. Use incremental rendering and video encoding.
+16. Release audio and graphics resources correctly.
+17. Avoid loading full-resolution images into memory when not required.
+
+Creative Studio and Visualizer must initialize their rendering components only when opened.
+
+The core Music Player should not load video editing dependencies unnecessarily at runtime.
+
+Keep the application modular so optional features can be optimized independently.
+
+---
+
+# 11. APP ARCHITECTURE
+
+Use a clean modular architecture.
+
+Suggested structure:
+
+app/
+- MainActivity
+- SonoraApplication
+- Navigation
+
+core/
+- design/
+- database/
+- datastore/
+- media/
+- permissions/
+- common/
+- utils/
+
+feature_home/
+- HomeScreen
+- HomeViewModel
+
+feature_library/
+- LibraryScreen
+- LibraryViewModel
+- MusicRepository
+
+feature_player/
+- NowPlayingScreen
+- PlayerViewModel
+- PlaybackService
+- QueueManager
+
+feature_equalizer/
+- EqualizerScreen
+- AudioEffectsManager
+
+feature_visualizer/
+- VisualizerScreen
+- VisualizerEngine
+- AudioAnalyzer
+- SpectrumRenderer
+- VisualizerExportManager
+
+feature_creative/
+- CreativeStudioScreen
+- TextEditor
+- TemplateEngine
+- BackgroundEditor
+- LayerManager
+
+feature_lyrics/
+- LyricsScreen
+- LyricsParser
+
+feature_projects/
+- ProjectRepository
+- ProjectDatabase
+- ProjectEditor
+
+feature_export/
+- VideoExportManager
+- MediaEncoder
+- MediaMuxerManager
+- ExportProgressManager
+
+feature_settings/
+- SettingsScreen
+- SettingsRepository
+
+Use proper separation of concerns.
+
+Do not put the entire application inside MainActivity.
+
+Use dependency injection only if it provides clear architectural value. Avoid unnecessary libraries.
+
+---
+
+# 12. PERMISSIONS AND PRIVACY
+
+Follow Android permission policies.
+
+Use:
+- Media permissions appropriate to the Android version.
+- Android Photo Picker.
+- Storage Access Framework.
+- Foreground Service permissions where required.
+
+Do not request broad storage access unnecessarily.
+
+Do not request microphone access for normal music playback or audio visualization.
+
+Do not upload user photos, music, or projects to any server.
+
+Keep all primary processing local.
+
+Provide clear permission explanations when necessary.
+
+---
+
+# 13. FUNCTIONALITY AND QUALITY REQUIREMENTS
+
+Every visible control must work.
+
+Do not create:
+- Fake buttons.
+- Non-functional settings.
+- Static mock visualizers presented as real audio analysis.
+- Fake export progress.
+- Placeholder music playback.
+- Dummy project saving.
+- Buttons that do nothing.
+
+If a feature is not implemented yet, clearly mark it as coming soon or leave it out of the production UI.
+
+Implement proper:
+- Loading States.
+- Empty States.
+- Error States.
+- Permission Denied States.
+- Export Failure States.
+- Playback Failure States.
+- Unsupported Device States.
+
+Handle app lifecycle changes correctly.
+
+Test background playback and export independently.
+
+---
+
+# 14. TESTING REQUIREMENTS
+
+Create a practical testing strategy.
+
+Test:
+
+- First App Launch.
+- Music Permission Flow.
+- Music Library Scanning.
+- Large Music Libraries.
+- Music Playback.
+- Background Playback.
+- Notification Controls.
+- Lock Screen Controls.
+- Bluetooth Audio.
+- Playlist Persistence.
+- Equalizer Compatibility.
+- Photo Selection.
+- Audio Selection.
+- Audio Spectrum.
+- Image Bounce.
+- Text Rendering.
+- Bengali Typography.
+- Multiple Text Layers.
+- Video Preview.
+- MP4 Export.
+- Audio-Video Synchronization.
+- 9:16 Export.
+- 16:9 Export.
+- Project Saving.
+- Project Restoration.
+- Low Memory Conditions.
+- App Backgrounding During Export.
+
+Provide unit tests for core logic and appropriate Android instrumentation tests.
+
+Do not claim tests have passed unless they have actually been executed.
+
+---
+
+# 15. DEVELOPMENT EXECUTION PLAN
+
+Do not attempt to generate the entire application as one giant, unverified code dump.
+
+Work in the following implementation phases while preserving a consistent architecture.
+
+### PHASE 1 — Foundation
+
+- Create Android Project.
+- Configure Gradle.
+- Set Up Kotlin.
+- Set Up Jetpack Compose.
+- Implement Design System.
+- Implement Navigation.
+- Implement Themes.
+- Create Main Screens.
+
+### PHASE 2 — Music Player
+
+- Music Permissions.
+- Music Library Scanner.
+- Media3 Integration.
+- Playback Service.
+- Now Playing Screen.
+- Notification Controls.
+- Lock Screen Controls.
+- Playlist Management.
+- Search.
+- Favorites.
+
+### PHASE 3 — Advanced Audio
+
+- Equalizer.
+- Bass Booster.
+- Sleep Timer.
+- Lyrics Support.
+- Queue Management.
+- Tag Editor.
+- Audio Settings.
+
+### PHASE 4 — Music Visualizer
+
+- Photo Selection.
+- Music Selection.
+- Spectrum Engine.
+- FFT / Frequency Analysis.
+- Image Bounce.
+- Circular Spectrum.
+- Linear Spectrum.
+- Visualizer Preview.
+- Customization.
+
+### PHASE 5 — Creative Studio
+
+- Text Editor.
+- Bengali Typography.
+- Multiple Text Layers.
+- Animation System.
+- Background Editor.
+- Ready-Made Templates.
+- Lyrics Video.
+- Photo Slideshow.
+
+### PHASE 6 — Video Export
+
+- Rendering Pipeline.
+- MediaCodec.
+- MediaMuxer.
+- Audio Synchronization.
+- Resolution Settings.
+- Aspect Ratio Settings.
+- Export Progress.
+- Gallery Saving.
+- Sharing.
+
+### PHASE 7 — Project Management
+
+- Save Draft.
+- Restore Project.
+- Duplicate Project.
+- Delete Project.
+- Asset Management.
+
+### PHASE 8 — Optimization and Finalization
+
+- Memory Optimization.
+- Battery Optimization.
+- UI Polish.
+- Accessibility.
+- Crash Handling.
+- Testing.
+- Release Build.
+- APK Generation.
+- AAB Generation.
+
+---
+
+# 16. STRICT AI DEVELOPMENT INSTRUCTIONS
+
+Follow these instructions throughout development.
+
+1. Prioritize real functionality over visual demonstrations.
+2. Maintain clean and maintainable Kotlin code.
+3. Keep UI and business logic separate.
+4. Do not replace working code with unnecessary rewrites.
+5. Do not generate duplicate files or conflicting classes.
+6. Do not invent Android APIs.
+7. Verify dependency compatibility.
+8. Maintain consistent package names.
+9. Implement proper lifecycle management.
+10. Do not skip important error handling.
+11. Do not silently remove requested features.
+12. Do not introduce paid services.
+13. Do not make internet access mandatory.
+14. Do not compromise the lightweight design.
+15. Do not introduce unnecessary permissions.
+
+If a feature requires a platform limitation or additional implementation complexity, explain it and provide the most reliable native alternative.
+
+If the project is too large to generate in one response, work module by module. Maintain a development checklist and track completed and pending tasks.
+
+Do not generate an incomplete application and claim it is finished.
+
+---
+
+# 17. FINAL DELIVERABLES
+
+The final project must include:
+
+1. Complete Android Studio Project.
+2. Kotlin Source Code.
+3. Compose UI Components.
+4. Gradle Configuration.
+5. Room Database.
+6. Media3 Playback Engine.
+7. Visualizer Engine.
+8. Creative Studio.
+9. Native Video Export System.
+10. Project Save/Restore System.
+11. App Icon.
+12. Splash Screen.
+13. Required Resources.
+14. Testing Code.
+15. README.md.
+16. Build Instructions.
+17. Debug APK.
+18. Release APK, if signing configuration is available.
+19. Android App Bundle (AAB), if build configuration is available.
+
+Provide clear instructions for opening, building, running, and testing the application in Android Studio.
+
+---
+
+# FINAL PRODUCT VISION
+
+SONORA should feel like a combination of a premium offline music player and a compact professional mobile content creation studio.
+
+A normal user should be able to listen to music, create playlists, and enjoy beautiful audio visualization.
+
+A creative user should be able to upload a personal photo, add music, create a beautiful audio spectrum animation, write an emotional quote, customize typography, and export a professional-looking short video.
+
+The application must be:
+- Beautiful.
+- Lightweight.
+- Fast.
+- Reliable.
+- Offline-first.
+- Privacy-friendly.
+- Creator-friendly.
+- Easy to use.
+
+**Most importantly: Build a real native Android product, not a concept UI or a collection of disconnected demos.**
+
+Start by analyzing the complete requirements, proposing the project architecture, creating the project structure, and then implementing the application phase by phase.
+
+Do not skip the core music playback functionality or the actual video export pipeline.

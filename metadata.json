@@ -1,0 +1,6 @@
+{
+  "name": "SONORA",
+  "description": "Offline Native Android Music Player with Real-Time Audio Visualizer, Custom Quote Overlay, and Native MP4 Export.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
